@@ -1,69 +1,134 @@
 using System;
 using System.Globalization;
 
-namespace ElectricityAssignment
+namespace ParkingAssignment
 {
     class Program
     {
         static void Main(string[] args)
         {
             CultureInfo.CurrentCulture = CultureInfo.GetCultureInfo("en-US");
-            const decimal VatRate = 0.07m;
-            const decimal ServiceFee = 40m;
-            const decimal LowRate = 3.50m;
-            const decimal MediumRate = 4.20m;
-            const decimal HighRate = 4.50m;
 
-            Console.Write("Customer name: ");
-            string? customerName = Console.ReadLine();
+            const decimal MotorcycleRate = 10m;
+            const decimal CarRate = 20m;
+            const decimal MediumDiscount = 0.10m;
+            const decimal HighDiscount = 0.20m;
 
-            Console.Write("Previous meter: ");
-            bool isPreviousValid = int.TryParse(Console.ReadLine(), out int previousMeter);
+            int choice;
 
-            Console.Write("Current meter: ");
-            bool isCurrentValid = int.TryParse(Console.ReadLine(), out int currentMeter);
-
-            if (string.IsNullOrWhiteSpace(customerName) ||
-                !isPreviousValid || !isCurrentValid ||
-                previousMeter < 0 || currentMeter < 0 ||
-                currentMeter < previousMeter)
+            // TODO 1: สร้างเมนูและวนซ้ำ
+            do
             {
-                Console.WriteLine("Invalid input.");
-                return;
-            }
+                Console.WriteLine("=== Parking Fee ===");
+                Console.WriteLine("1. Calculate parking fees");
+                Console.WriteLine("0. Exit");
+                Console.Write("Choice: ");
 
-            int unitsUsed = currentMeter - previousMeter;
+                // TODO 2: ตรวจสอบตัวเลือกและจำนวนรถ
+                if (!int.TryParse(Console.ReadLine(), out choice))
+                {
+                    choice = -1;
+                }
 
+                switch (choice)
+                {
+                    case 1:
+                        // เริ่มรอบใหม่ ค่าสะสมทุกตัวเป็นศูนย์
+                        decimal totalRevenue = 0m;
+                        int motorcycleCount = 0;
+                        int carCount = 0;
 
-            decimal ratePerUnit;
-            if (unitsUsed <= 150)
-            {
-                ratePerUnit = LowRate;
-            }
-            else if (unitsUsed <= 400)
-            {
-                ratePerUnit = MediumRate;
-            }
-            else
-            {
-                ratePerUnit = HighRate;
-            }
+                        int vehicleCount;
+                        Console.Write("Vehicle count: ");
+                        while (!int.TryParse(Console.ReadLine(), out vehicleCount) ||
+                               vehicleCount < 1 || vehicleCount > 20)
+                        {
+                            Console.WriteLine("Invalid input.");
+                            Console.Write("Vehicle count: ");
+                        }
 
-            decimal electricityCharge = unitsUsed * ratePerUnit;
-            decimal subtotal = electricityCharge + ServiceFee;
-            decimal vat = subtotal * VatRate;
-            decimal totalPayment = subtotal + vat;
+                        // TODO 3: วนรับประเภทรถและชั่วโมง
+                        for (int i = 1; i <= vehicleCount; i++)
+                        {
+                            int vehicleType;
+                            Console.Write($"Vehicle {i} type (1/2): ");
+                            while (!int.TryParse(Console.ReadLine(), out vehicleType) ||
+                                   (vehicleType != 1 && vehicleType != 2))
+                            {
+                                Console.WriteLine("Invalid input.");
+                                Console.Write($"Vehicle {i} type (1/2): ");
+                            }
 
-            Console.WriteLine();
-            Console.WriteLine("=== Electricity Bill ===");
-            Console.WriteLine($"Customer      : {customerName}");
-            Console.WriteLine($"Units used    : {unitsUsed}");
-            Console.WriteLine($"Rate per unit : {ratePerUnit:N2}");
-            Console.WriteLine($"Electricity   : {electricityCharge:N2}");
-            Console.WriteLine($"Service fee   : {ServiceFee:N2}");
-            Console.WriteLine($"Subtotal      : {subtotal:N2}");
-            Console.WriteLine($"VAT           : {vat:N2}");
-            Console.WriteLine($"Total payment : {totalPayment:N2} Baht");
+                            int hours;
+                            Console.Write("Hours: ");
+                            while (!int.TryParse(Console.ReadLine(), out hours) ||
+                                   hours < 1 || hours > 24)
+                            {
+                                Console.WriteLine("Invalid input.");
+                                Console.Write("Hours: ");
+                            }
+
+                            // TODO 4: เลือกอัตราและส่วนลด
+                            decimal rate = 0m;
+                            switch (vehicleType)
+                            {
+                                case 1:
+                                    rate = MotorcycleRate;
+                                    break;
+                                case 2:
+                                    rate = CarRate;
+                                    break;
+                            }
+
+                            decimal discountRate;
+                            if (hours >= 10)
+                            {
+                                discountRate = HighDiscount;
+                            }
+                            else if (hours >= 5)
+                            {
+                                discountRate = MediumDiscount;
+                            }
+                            else
+                            {
+                                discountRate = 0m;
+                            }
+
+                            // TODO 5: คำนวณและสะสมผลรายคัน
+                            decimal feeBeforeDiscount = hours * rate;
+                            decimal discount = feeBeforeDiscount * discountRate;
+                            decimal netFee = feeBeforeDiscount - discount;
+                            totalRevenue += netFee;
+
+                            if (vehicleType == 1)
+                            {
+                                motorcycleCount++;
+                            }
+                            else
+                            {
+                                carCount++;
+                            }
+
+                            Console.WriteLine($"Fee: {netFee:N2} Baht");
+                        }
+
+                        // TODO 6: แสดงรายงานและกลับสู่เมนู
+                        Console.WriteLine("=== Batch Summary ===");
+                        Console.WriteLine($"Vehicles: {vehicleCount}");
+                        Console.WriteLine($"Motorcycles: {motorcycleCount}");
+                        Console.WriteLine($"Cars: {carCount}");
+                        Console.WriteLine($"Total revenue: {totalRevenue:N2} Baht");
+                        break;
+
+                    case 0:
+                        Console.WriteLine("Goodbye.");
+                        break;
+
+                    default:
+                        Console.WriteLine("Invalid input.");
+                        break;
+                }
+            } while (choice != 0);
         }
     }
 }
