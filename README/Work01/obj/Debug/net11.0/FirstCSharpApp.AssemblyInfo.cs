@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("FirstCSharpApp")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+fb7e395fa1152652cac37fec8b5be8560735e275")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+01d3488e2bbaf0302e81c980593acab9fd1f4243")]
 [assembly: System.Reflection.AssemblyProductAttribute("FirstCSharpApp")]
 [assembly: System.Reflection.AssemblyTitleAttribute("FirstCSharpApp")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
